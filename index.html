@@ -1004,125 +1004,7 @@
         }
         loadHomeFeatured();
 
-        // 4. Multi-File Picker & Drag-and-Drop (.pdf, .jpg, .jpeg, .png | max 8 files | max 10MB each)
-        const dropzone = document.getElementById('quote-dropzone');
-        const fileInput = document.getElementById('quote-file-input');
-        const fileErrorEl = document.getElementById('quote-file-error');
-        const selectedFilesList = document.getElementById('quote-selected-files');
-
-        const MAX_FILES = 8;
-        const MAX_FILE_BYTES = 10 * 1024 * 1024;
-        const ALLOWED_MIMES = ['application/pdf', 'image/jpeg', 'image/png'];
-        const ALLOWED_EXT_REGEX = /\.(pdf|jpg|jpeg|png)$/i;
-        let selectedFiles = [];
-
-        function formatFileSize(bytes) {
-          if (bytes < 1024) return bytes + ' B';
-          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-          return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-        }
-
-        function setFileError(message) {
-          if (!fileErrorEl) return;
-          if (!message) {
-            fileErrorEl.textContent = '';
-            fileErrorEl.classList.add('hidden');
-          } else {
-            fileErrorEl.textContent = message;
-            fileErrorEl.classList.remove('hidden');
-          }
-        }
-
-        function renderSelectedFiles() {
-          if (!selectedFilesList) return;
-          selectedFilesList.innerHTML = '';
-
-          selectedFiles.forEach((file, idx) => {
-            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-            const li = document.createElement('li');
-            li.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-stone-100 border border-stone-200 text-xs';
-            li.innerHTML = `
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="px-2 py-0.5 rounded font-extrabold uppercase shrink-0 ${isPdf ? 'bg-amber-100 text-amber-900' : 'bg-zinc-200 text-zinc-900'}">
-                  ${isPdf ? 'PDF' : 'IMG'}
-                </span>
-                <span class="font-semibold text-zinc-800 truncate">${file.name}</span>
-                <span class="text-zinc-500 shrink-0">${formatFileSize(file.size)}</span>
-              </div>
-              <button type="button" data-remove-idx="${idx}" aria-label="Remove ${file.name}" class="remove-file-btn px-2 py-1 rounded-lg text-zinc-500 hover:text-red-600 hover:bg-white font-bold transition-colors">
-                Remove
-              </button>
-            `;
-            selectedFilesList.appendChild(li);
-          });
-
-          selectedFilesList.querySelectorAll('.remove-file-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const removeIndex = Number(btn.getAttribute('data-remove-idx'));
-              selectedFiles.splice(removeIndex, 1);
-              setFileError('');
-              renderSelectedFiles();
-            });
-          });
-        }
-
-        function addFiles(fileList) {
-          setFileError('');
-          const incoming = Array.from(fileList || []);
-
-          for (const file of incoming) {
-            if (selectedFiles.length >= MAX_FILES) {
-              setFileError(`You can attach up to ${MAX_FILES} files per quote request.`);
-              break;
-            }
-            const validType = ALLOWED_MIMES.includes(file.type) || ALLOWED_EXT_REGEX.test(file.name);
-            if (!validType) {
-              setFileError(`"${file.name}" is not supported. Please attach PDF, JPG, or PNG files.`);
-              continue;
-            }
-            if (file.size > MAX_FILE_BYTES) {
-              setFileError(`"${file.name}" exceeds the 10MB per-file limit.`);
-              continue;
-            }
-            selectedFiles.push(file);
-          }
-
-          renderSelectedFiles();
-        }
-
-        if (dropzone && fileInput) {
-          dropzone.addEventListener('click', () => fileInput.click());
-          dropzone.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              fileInput.click();
-            }
-          });
-
-          fileInput.addEventListener('change', (e) => {
-            addFiles(e.target.files);
-            fileInput.value = '';
-          });
-
-          dropzone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropzone.classList.add('border-timber-500', 'bg-timber-50');
-          });
-
-          dropzone.addEventListener('dragleave', () => {
-            dropzone.classList.remove('border-timber-500', 'bg-timber-50');
-          });
-
-          dropzone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropzone.classList.remove('border-timber-500', 'bg-timber-50');
-            if (e.dataTransfer && e.dataTransfer.files) {
-              addFiles(e.dataTransfer.files);
-            }
-          });
-        }
-
-        // 5. Quote Form Validation & Confirmation Panel
+     // 4. Quote Form Validation, Netlify Submission & Confirmation Panel
         const quoteForm = document.getElementById('quote-request-form');
         const confirmationPanel = document.getElementById('quote-confirmation-panel');
         const summaryContent = document.getElementById('quote-summary-content');
@@ -1143,11 +1025,12 @@
         }
 
         if (quoteForm) {
-          quoteForm.addEventListener('submit', (e) => {
+          quoteForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const nameEl = document.getElementById('client-name');
             const emailEl = document.getElementById('client-email');
+            const phoneEl = document.getElementById('client-phone');
             const addressEl = document.getElementById('client-address');
             const descEl = document.getElementById('project-description');
             const checkedTypeEl = quoteForm.querySelector('input[name="clientType"]:checked');
@@ -1155,6 +1038,7 @@
 
             const nameVal = (nameEl?.value || '').trim();
             const emailVal = (emailEl?.value || '').trim();
+            const phoneVal = (phoneEl?.value || '').trim();
             const addressVal = (addressEl?.value || '').trim();
             const descVal = (descEl?.value || '').trim();
             const clientTypeVal = checkedTypeEl ? checkedTypeEl.value : 'Homeowner';
@@ -1178,19 +1062,32 @@
             }
 
             const servicesText = checkedServices.join(', ');
-            const filesSummary = selectedFiles.length
-              ? selectedFiles.map((f) => `${f.name} (${formatFileSize(f.size)})`).join(', ')
-              : 'None selected';
+
+            const formData = new FormData(quoteForm);
+            const encodedBody = new URLSearchParams();
+            for (const [key, value] of formData.entries()) {
+              encodedBody.append(key, value);
+            }
+
+            try {
+              await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: encodedBody.toString()
+              });
+            } catch (_) {
+              // Keep summary visible even if offline or blocked
+            }
 
             if (summaryContent) {
               summaryContent.innerHTML = `
                 <p><strong class="text-zinc-900">Client Type:</strong> ${clientTypeVal}</p>
                 <p><strong class="text-zinc-900">Name:</strong> ${nameVal}</p>
                 <p><strong class="text-zinc-900">Email:</strong> ${emailVal}</p>
-                <p><strong class="text-zinc-900">Suburb / Region:</strong> ${addressVal}</p>
+                ${phoneVal ? `<p><strong class="text-zinc-900">Contact Number:</strong> ${phoneVal}</p>` : ''}
+                <p><strong class="text-zinc-900">Address:</strong> ${addressVal}</p>
                 <p><strong class="text-zinc-900">Services Needed:</strong> ${servicesText}</p>
                 <p><strong class="text-zinc-900">Project Details:</strong> ${descVal}</p>
-                <p><strong class="text-zinc-900">Attached Files (${selectedFiles.length}):</strong> ${filesSummary}</p>
               `;
             }
 
@@ -1199,11 +1096,13 @@
               `Client Type: ${clientTypeVal}`,
               `Name: ${nameVal}`,
               `Email: ${emailVal}`,
-              `Suburb / Region: ${addressVal}`,
+              phoneVal ? `Contact Number: ${phoneVal}` : null,
+              `Address: ${addressVal}`,
               `Services Needed: ${servicesText}`,
-              `Project Details: ${descVal}`,
-              `Attached Files (${selectedFiles.length}): ${filesSummary}`
-            ].join('\n');
+              `Project Details: ${descVal}`
+            ]
+              .filter(Boolean)
+              .join('\n');
 
             if (mailtoLink) {
               const mailSubject = encodeURIComponent(`Free Quote Request (${servicesText}) - ${nameVal} [${addressVal}]`);
@@ -1239,14 +1138,23 @@
         if (resetQuoteBtn && quoteForm) {
           resetQuoteBtn.addEventListener('click', () => {
             quoteForm.reset();
-            selectedFiles = [];
-            setFileError('');
-            renderSelectedFiles();
+            if (serviceCheckboxError) {
+              serviceCheckboxError.classList.add('hidden');
+            }
+            quoteForm.querySelectorAll('.field-error').forEach((el) => el.classList.add('hidden'));
+            quoteForm.querySelectorAll('input, textarea').forEach((el) => {
+              el.classList.remove('border-red-500', 'bg-red-50/40');
+            });
             if (confirmationPanel) {
               confirmationPanel.classList.add('hidden');
             }
           });
         }
+
+      } catch (err) {
+        console.error('Matrix Carpentry Pty Ltd script error:', err);
+      }
+    })();
        
       } catch (err) {
         console.error('Matrix Carpentry Pty Ltd script error:', err);
