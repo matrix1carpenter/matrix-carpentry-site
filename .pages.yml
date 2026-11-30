@@ -1,1 +1,42 @@
-.pages.yml
+media:
+  input: images/gallery
+  output: images/gallery
+
+content:
+  - name: gallery
+    label: Project Gallery
+    type: file
+    path: projects.json
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Project Photo
+            type: image
+            required: true
+          - name: title
+            label: Project Title
+            type: string
+            required: true
+          - name: place
+            label: Place / Suburb
+            type: string
+            default: "Melbourne, VIC"
+            required: true
+          - name: category
+            label: Work Type
+            type: select
+            required: true
+            options:
+              values:
+                - Carpentry
+                - Painting
+                - Renovations
+                - Both Painting & Carpentry
+          - name: description
+            label: Small Description
+            type: text
+            required: true
