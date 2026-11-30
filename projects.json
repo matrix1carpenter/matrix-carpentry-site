@@ -1,0 +1,25 @@
+{
+  "projects": [
+    {
+      "title": "Hardwood Alfresco Deck & Pergola",
+      "place": "Melbourne, VIC",
+      "category": "Carpentry",
+      "image": "melbourne.jpg",
+      "description": "Built a custom Merbau entertaining deck, structural posts, rafters, and privacy screening with clean joinery and weather-resistant timber oil."
+    },
+    {
+      "title": "Coastal Home Interior Refresh",
+      "place": "Geelong, VIC",
+      "category": "Both Painting & Carpentry",
+      "image": "geelong.jpg",
+      "description": "Upgraded internal doors, skirting, and architraves, installed VJ wall panelling, and completed a full interior ceiling, wall, and trim repaint."
+    },
+    {
+      "title": "Heritage Weatherboard & Veranda Repaint",
+      "place": "Ballarat, VIC",
+      "category": "Painting",
+      "image": "ballarat.jpg",
+      "description": "Thoroughly washed, sanded, filled timber joints, primed exposed boards, and applied durable exterior coatings across cladding, eaves, and trims."
+    }
+  ]
+}

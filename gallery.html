@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Work &amp; Project Gallery | Matrix Carpentry Pty Ltd</title>
+  <meta name="description" content="Explore completed carpentry, painting, and renovation projects by Matrix Carpentry Pty Ltd across Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              900: '#141416',
+              950: '#0b0b0c',
+            },
+            timber: {
+              50: '#fdf8f3',
+              200: '#f5d0a9',
+              400: '#f59e0b',
+              500: '#d97706',
+              700: '#92400e',
+              800: '#78350f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body id="top" class="bg-stone-50 text-zinc-900 antialiased selection:bg-timber-500 selection:text-obsidian-950 flex flex-col min-h-screen">
+
+  <!-- 1. Sticky Top Header (Matches index.html) -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
+        <!-- Left: Brand Logo Image + Wordmark -->
+        <a href="index.html#top" class="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0 shrink">
+          <div class="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1.5 rounded-xl bg-obsidian-900 border border-white/10 group-hover:border-timber-500/50 transition-colors min-w-0">
+            <img
+              src="logo.png"
+              onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo.png.PNG';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo.jpeg';}else{this.style.display='none';}"
+              alt="Matrix Carpentry Pty Ltd Logo"
+              class="h-9 w-9 sm:h-11 sm:w-11 rounded-lg object-contain bg-obsidian-950 shrink-0"
+            />
+            <div class="leading-none pr-0.5 sm:pr-1 truncate">
+              <span class="block text-sm sm:text-lg font-black tracking-wider text-white truncate">MATRIX</span>
+              <span class="block text-[8px] sm:text-[10px] font-bold tracking-[0.22em] sm:tracking-[0.28em] text-timber-500 mt-0.5 sm:mt-1 truncate">CARPENTRY PTY LTD</span>
+            </div>
+          </div>
+          <div class="hidden xl:block border-l border-white/15 pl-3.5 shrink-0">
+            <span class="block text-xs font-bold text-white tracking-tight">Carpentry, Painting &amp; Renovations</span>
+            <span class="block text-[11px] text-zinc-400 mt-0.5">Melbourne • Geelong • Ballarat • Bendigo • Regional VIC</span>
+          </div>
+        </a>
+
+        <!-- Right: Clean Organized Action Group -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="mailto:info@matrixcarpentry.com" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:border-timber-500 hover:text-timber-400 text-zinc-200 text-xs lg:text-sm font-semibold transition-colors whitespace-nowrap">
+            <svg class="w-4 h-4 text-timber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>info@matrixcarpentry.com</span>
+          </a>
+
+          <a href="index.html#free-quote" class="inline-flex items-center justify-center px-3.5 sm:px-5 py-2.5 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 text-xs sm:text-sm font-extrabold shadow-sm transition-colors whitespace-nowrap">
+            <span class="sm:hidden">Quote</span>
+            <span class="hidden sm:inline">Request Free Quote</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl border border-white/15 bg-obsidian-900 hover:border-timber-500/60 hover:bg-white/10 text-zinc-100 text-xs sm:text-sm font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <svg id="icon-hamburger" class="w-5 h-5 text-timber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 text-timber-500 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="hidden sm:inline">Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organized Slide-Down Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden bg-obsidian-900/98 backdrop-blur-md border-t border-white/10 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <nav aria-label="Site Sections" class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <a href="index.html#services" class="mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>Services</span>
+              <span class="text-timber-500 text-xs">→</span>
+            </a>
+            <a href="index.html" class="mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>Home</span>
+              <span class="text-timber-500 text-xs">→</span>
+            </a>
+            <a href="index.html#process" class="mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>4-Step Process</span>
+              <span class="text-timber-500 text-xs">→</span>
+            </a>
+            <a href="index.html#coverage" class="mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>Service Areas</span>
+              <span class="text-timber-500 text-xs">→</span>
+            </a>
+          </nav>
+
+          <div class="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-2.5 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-white/10 md:pl-5">
+            <a href="mailto:info@matrixcarpentry.com" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/15 bg-white/5 hover:border-timber-500 text-white hover:text-timber-400 font-bold text-xs sm:text-sm transition-colors">
+              <svg class="w-4 h-4 text-timber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>info@matrixcarpentry.com</span>
+            </a>
+            <a href="index.html#free-quote" class="mobile-nav-item flex items-center justify-center px-4 py-3 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-xs sm:text-sm transition-colors">
+              Request Free Quote →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Main Gallery Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Top Breadcrumb & Intro -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-stone-200">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-timber-700 hover:text-timber-700 mb-4">
+          <span>← Back to Home</span>
+        </a>
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-timber-700">Matrix Carpentry Pty Ltd • Project Gallery</p>
+        <h1 class="text-3xl sm:text-4xl font-black text-zinc-900 tracking-tight mt-1">Completed Work Across Victoria</h1>
+        <p class="text-sm sm:text-base text-zinc-600 mt-3 max-w-2xl leading-relaxed">
+          Take a closer look at completed carpentry, painting, room refreshes, and combined renovation projects delivered for residential homeowners and builders across Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria. From outdoor decks, pergolas, doors, and trims to thorough surface preparation and crisp interior or exterior finishes, our work reflects practical trade standards and clean handover. Use the trade tabs and location filter below to explore past jobs—or click any photo to view it full size.
+        </p>
+      </div>
+
+      <!-- Location Filter & Facebook Link -->
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <div>
+          <label for="place-filter" class="sr-only">Filter by Place</label>
+          <select id="place-filter" class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-bold text-zinc-800 focus:outline-none focus:border-timber-500">
+            <option value="all">All Locations</option>
+          </select>
+        </div>
+<a href="https://facebook.com/matrixcarpanter" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white text-sm font-bold shadow-sm transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+              <span>See Latest Work on Facebook</span>
+            </a>
+      </div>
+    </div>
+
+    <!-- Trade Category Tabs -->
+    <div class="flex flex-wrap items-center gap-2.5 my-7" role="tablist" aria-label="Filter projects by trade">
+      <button type="button" data-category="all" class="gallery-tab-btn px-4 py-2 rounded-xl bg-obsidian-950 text-white text-xs sm:text-sm font-extrabold transition-colors">
+        All Projects
+      </button>
+      <button type="button" data-category="Carpentry" class="gallery-tab-btn px-4 py-2 rounded-xl bg-white text-zinc-700 border border-stone-300 hover:border-timber-500 text-xs sm:text-sm font-bold transition-colors">
+        Carpentry
+      </button>
+      <button type="button" data-category="Painting" class="gallery-tab-btn px-4 py-2 rounded-xl bg-white text-zinc-700 border border-stone-300 hover:border-timber-500 text-xs sm:text-sm font-bold transition-colors">
+        Painting
+      </button>
+      <button type="button" data-category="Renovations" class="gallery-tab-btn px-4 py-2 rounded-xl bg-white text-zinc-700 border border-stone-300 hover:border-timber-500 text-xs sm:text-sm font-bold transition-colors">
+        Renovations
+      </button>
+      <button type="button" data-category="Both Painting & Carpentry" class="gallery-tab-btn px-4 py-2 rounded-xl bg-white text-zinc-700 border border-stone-300 hover:border-timber-500 text-xs sm:text-sm font-bold transition-colors">
+        Both Painting &amp; Carpentry
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div id="gallery-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="col-span-full py-12 text-center text-sm text-zinc-500">Loading projects…</div>
+    </div>
+
+    <!-- Bottom Call-to-Action Banner -->
+    <section class="mt-14 rounded-3xl bg-obsidian-950 text-white p-7 sm:p-10 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-timber-500">Planning a Similar Project?</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-1">Get a Clear, Itemized Quote for Your Property</h2>
+        <p class="text-sm text-zinc-300 mt-2 max-w-2xl">
+          Send through your suburb, scope of work, and any photos or plans. We service Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="index.html#free-quote" class="px-6 py-3.5 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 text-sm font-extrabold transition-colors">
+          Request Free Quote →
+        </a>
+        <a href="mailto:info@matrixcarpentry.com" class="px-5 py-3.5 rounded-xl border border-white/20 hover:border-timber-500 text-sm font-bold text-zinc-100 transition-colors">
+          info@matrixcarpentry.com
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer (No Phone Numbers) -->
+  <footer class="bg-obsidian-950 text-zinc-400 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <!-- Brand Column -->
+        <div>
+          <div class="inline-flex items-center gap-3 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10">
+            <img
+              src="logo.png"
+              onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo.png.PNG';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo.jpeg';}else{this.style.display='none';}"
+              alt="Matrix Carpentry Pty Ltd Logo"
+              class="h-10 w-10 rounded-lg object-contain bg-obsidian-950 shrink-0"
+            />
+            <div class="leading-none">
+              <span class="block text-base font-black tracking-wider text-white">MATRIX</span>
+              <span class="block text-[9px] font-bold tracking-[0.28em] text-timber-500 mt-1">CARPENTRY PTY LTD</span>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 mt-4 leading-relaxed">
+            Carpentry, painting, and renovations for residential homeowners and builders across Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+          </p>
+        </div>
+
+        <!-- Contact & Domain Column -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Email &amp; Website</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li>Website: <a href="https://www.matrixcarpentry.com" class="text-timber-400 hover:underline">www.matrixcarpentry.com</a></li>
+            <li>Email: <a href="mailto:info@matrixcarpentry.com" class="text-white hover:text-timber-400">info@matrixcarpentry.com</a></li>
+            <li>Facebook: <a href="https://facebook.com/matrixcarpanter" target="_blank" rel="noopener noreferrer" class="text-timber-400 hover:underline">Follow us on Facebook</a></li>
+          </ul>
+        </div>
+
+        <!-- Service Areas Column -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Service Areas</h3>
+          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
+            Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+          </p>
+          <div class="mt-4">
+            <a href="index.html #free-quote" class="inline-block text-xs font-bold text-timber-400 hover:text-timber-300">Request a Free Quote →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <p>© <span id="footer-year">2026</span> Matrix Carpentry Pty Ltd. All rights reserved.</p>
+        <p>www.matrixcarpentry.com • info@matrixcarpentry.com • Melbourne, Geelong, Ballarat, Bendigo &amp; Regional VIC</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Full-Size Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Full size project photo">
+    <button id="lightbox-close" type="button" aria-label="Close full size photo"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-timber-500 text-white hover:text-obsidian-950 font-black text-2xl flex items-center justify-center transition-colors focus:outline-none">
+      &times;
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl border border-white/15" />
+      <div class="mt-4 text-center text-white">
+        <p id="lightbox-meta" class="text-xs font-bold uppercase tracking-wider text-amber-400"></p>
+        <h3 id="lightbox-title" class="text-lg sm:text-xl font-extrabold mt-0.5"></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: Header Drawer, Gallery Filtering & Full-Size Lightbox -->
+  <script>
+    (function () {
+      try {
+        // 1. Copyright Year
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // 2. Navigation Drawer Toggle (Same behavior as index.html)
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-nav-drawer');
+        const iconHamburger = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+
+        function setDrawerOpen(isOpen) {
+          if (!mobileDrawer) return;
+          mobileDrawer.classList.toggle('hidden', !isOpen);
+          if (menuToggle) menuToggle.setAttribute('aria-expanded', String(isOpen));
+          if (iconHamburger) iconHamburger.classList.toggle('hidden', isOpen);
+          if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+        }
+
+        if (menuToggle && mobileDrawer) {
+          menuToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setDrawerOpen(mobileDrawer.classList.contains('hidden'));
+          });
+
+          mobileDrawer.querySelectorAll('.mobile-nav-item, a').forEach((item) => {
+            item.addEventListener('click', () => setDrawerOpen(false));
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setDrawerOpen(false);
+          });
+        }
+
+        // 3. Full-Size Photo Lightbox
+        const lightbox = document.getElementById('photo-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxMeta = document.getElementById('lightbox-meta');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        function openLightbox(src, title, meta) {
+          if (!lightbox || !lightboxImg || !src) return;
+          lightboxImg.src = src;
+          lightboxImg.alt = title || 'Full size project photo';
+          if (lightboxTitle) lightboxTitle.textContent = title || '';
+          if (lightboxMeta) lightboxMeta.textContent = meta || '';
+          lightbox.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+          if (!lightbox || !lightboxImg) return;
+          lightbox.classList.add('hidden');
+          lightboxImg.src = '';
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+          const trigger = e.target.closest('[data-lightbox-src]');
+          if (trigger) {
+            e.preventDefault();
+            openLightbox(
+              trigger.getAttribute('data-lightbox-src'),
+              trigger.getAttribute('data-lightbox-title'),
+              trigger.getAttribute('data-lightbox-meta')
+            );
+          }
+        });
+
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightbox) {
+          lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+            closeLightbox();
+          }
+        });
+
+        // 4. Gallery Filtering & projects.json Loader
+        const gridEl = document.getElementById('gallery-projects-grid');
+        const placeSelect = document.getElementById('place-filter');
+        const tabButtons = document.querySelectorAll('.gallery-tab-btn');
+
+        let allProjects = [];
+        let activeCategory = 'all';
+        let activePlace = 'all';
+
+        function escapeAttr(str) {
+          return String(str || '').replace(/"/g, '&quot;');
+        }
+
+        function populatePlaces(projects) {
+          if (!placeSelect) return;
+          const places = Array.from(new Set(projects.map((p) => (p.place || '').trim()).filter(Boolean)));
+          placeSelect.innerHTML =
+            '<option value="all">All Locations</option>' +
+            places.map((pl) => `<option value="${escapeAttr(pl)}">${pl}</option>`).join('');
+        }
+
+        function renderCards() {
+          if (!gridEl) return;
+
+          const filtered = allProjects.filter((item) => {
+            const cat = item.category || '';
+            const place = (item.place || '').trim();
+
+            const matchesCategory =
+              activeCategory === 'all' ||
+              cat === activeCategory ||
+              (activeCategory === 'Carpentry' && cat === 'Both Painting & Carpentry') ||
+              (activeCategory === 'Painting' && cat === 'Both Painting & Carpentry');
+
+            const matchesPlace = activePlace === 'all' || place === activePlace;
+            return matchesCategory && matchesPlace;
+          });
+
+          if (!filtered.length) {
+            gridEl.innerHTML = `
+              <div class="col-span-full rounded-2xl bg-white border border-stone-200 p-8 text-center">
+                <p class="text-sm font-bold text-zinc-800">No projects match this filter yet.</p>
+                <p class="text-xs text-zinc-500 mt-1">Try selecting All Projects or All Locations to view other completed work.</p>
+              </div>
+            `;
+            return;
+          }
+
+          gridEl.innerHTML = filtered
+            .map((item) => {
+              const title = item.title || 'Completed Project';
+              const place = item.place || 'Victoria, VIC';
+              const category = item.category || 'Carpentry';
+              const description = item.description || '';
+              const image = item.image || '';
+
+              const imgBlock = image
+                ? `<div class="relative h-56 bg-obsidian-950 overflow-hidden group">
+                     <img
+                       src="${escapeAttr(image)}"
+                       alt="${escapeAttr(title)} — ${escapeAttr(place)}"
+                       loading="lazy"
+                       decoding="async"
+                       data-lightbox-src="${escapeAttr(image)}"
+                       data-lightbox-title="${escapeAttr(title)}"
+                       data-lightbox-meta="${escapeAttr(category + ' • ' + place)}"
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-zoom-in"
+                     />
+                     <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-obsidian-950/85 text-amber-400 text-xs font-bold uppercase tracking-wider pointer-events-none">${category}</span>
+                     <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 text-white text-[11px] font-semibold opacity-90 group-hover:opacity-100 pointer-events-none">Click to enlarge</span>
+                   </div>`
+                : `<div class="h-44 bg-gradient-to-br from-timber-800 via-timber-700 to-obsidian-950 p-6 flex flex-col justify-between text-white">
+                     <span class="self-start px-3 py-1 rounded-lg bg-black/40 text-amber-300 text-xs font-bold uppercase tracking-wider">${category}</span>
+                     <p class="text-xs font-semibold text-timber-200">${place}</p>
+                   </div>`;
+
+              return `
+                <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                  ${imgBlock}
+                  <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-timber-800">${place}</p>
+                      <h2 class="text-xl font-extrabold text-zinc-900 mt-1">${title}</h2>
+                      <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed">${description}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-zinc-500">
+                      <span>${category}</span>
+                      <a href="index.html#free-quote" class="text-timber-800 hover:underline">Request Similar Quote →</a>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+        }
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-category') || 'all';
+            tabButtons.forEach((b) => {
+              b.classList.remove('bg-obsidian-950', 'text-white');
+              b.classList.add('bg-white', 'text-zinc-700', 'border', 'border-stone-300');
+            });
+            btn.classList.remove('bg-white', 'text-zinc-700', 'border', 'border-stone-300');
+            btn.classList.add('bg-obsidian-950', 'text-white');
+            renderCards();
+          });
+        });
+
+        if (placeSelect) {
+          placeSelect.addEventListener('change', (e) => {
+            activePlace = e.target.value;
+            renderCards();
+          });
+        }
+
+        async function initGallery() {
+          if (!gridEl) return;
+          try {
+            const res = await fetch('projects.json?v=' + Date.now());
+            if (!res.ok) throw new Error('Could not load projects.json');
+            const data = await res.json();
+            allProjects = Array.isArray(data.projects) ? data.projects : [];
+            populatePlaces(allProjects);
+            renderCards();
+          } catch (err) {
+            gridEl.innerHTML =
+              '<p class="text-sm text-zinc-500 col-span-full">Projects will appear here shortly.</p>';
+          }
+        }
+
+        initGallery();
+      } catch (err) {
+        console.error('Matrix Carpentry gallery script error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

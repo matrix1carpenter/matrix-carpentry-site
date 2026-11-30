@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "/admin"
+  to = "https://app.pagescms.org"
+  status = 302
+  force = true
