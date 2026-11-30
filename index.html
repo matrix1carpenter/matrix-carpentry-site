@@ -605,144 +605,183 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          <!-- Left Column: Direct Contact Box (Email Only — No Phone Numbers) -->
+          <!-- Left Column: Direct Contact & Trust Card -->
           <div class="lg:col-span-5 space-y-6">
-            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400">Free Quote Request</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Request a Free Quote from Matrix Carpentry Pty Ltd
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              Free Quote Request
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Get a Clear, Obligation-Free Quote
             </h2>
             <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Send your job details, site photos, or PDF architectural plans for carpentry, painting, or renovations across <strong class="text-white">Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria</strong>.
+              Share your scope, site photos, or PDF plans for carpentry, painting, or renovations across <strong class="text-white">Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria</strong>.
             </p>
 
-            <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6 space-y-5">
-              <h3 class="text-base font-extrabold text-white border-b border-white/10 pb-3">Direct Email &amp; Coverage</h3>
-
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Primary Quote &amp; Enquiry Email</p>
-                <a href="mailto:info@matrixcarpentry.com" class="text-lg font-extrabold text-timber-400 hover:text-timber-300 transition-colors break-all">info@matrixcarpentry.com</a>
+            <div class="rounded-2xl bg-gradient-to-b from-obsidian-900 to-zinc-900 border border-white/10 p-6 space-y-5 shadow-xl">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <h3 class="text-base font-extrabold text-white">Matrix Carpentry Pty Ltd</h3>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Direct Desk</span>
               </div>
 
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Official Website</p>
-                <a href="https://www.matrixcarpentry.com" class="text-base font-bold text-white hover:text-timber-400 transition-colors">www.matrixcarpentry.com</a>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Quote &amp; Enquiry Email</p>
+                  <a href="mailto:info@matrixcarpentry.com" class="inline-block text-base sm:text-lg font-extrabold text-timber-400 hover:text-timber-300 transition-colors break-all">
+                    info@matrixcarpentry.com
+                  </a>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Website</p>
+                  <a href="https://www.matrixcarpentry.com" class="inline-block text-sm font-bold text-zinc-200 hover:text-timber-400 transition-colors">
+                    www.matrixcarpentry.com
+                  </a>
+                </div>
               </div>
 
-              <div class="pt-3 border-t border-white/10 text-xs text-zinc-300 leading-relaxed">
-                <strong class="text-white">Service Areas:</strong> Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+              <div class="pt-4 border-t border-white/10 space-y-1.5 text-xs text-zinc-300">
+                <p class="font-bold text-white">Where We Work</p>
+                <p class="leading-relaxed text-zinc-400">Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.</p>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Interactive Quote Form -->
+          <!-- Right Column: Redesigned Quote Form Card -->
           <div class="lg:col-span-7">
-            <div class="bg-white text-zinc-900 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl">
-              <form id="quote-request-form" novalidate class="space-y-5">
-                <!-- Client Type Selector -->
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Client Type</label>
+            <div class="bg-stone-50 text-zinc-900 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-stone-200">
+              <div class="mb-6 pb-5 border-b border-stone-200">
+                <h3 class="text-xl font-extrabold text-zinc-900">Project Details</h3>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1">
+                  Complete the fields below and attach plans or photos—your details and files are sent directly to our team.
+                </p>
+              </div>
+
+              <form
+                id="quote-request-form"
+                name="quote-request"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                enctype="multipart/form-data"
+                novalidate
+                class="space-y-6"
+              >
+                <input type="hidden" name="form-name" value="quote-request" />
+                <p class="hidden">
+                  <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+                </p>
+
+                <!-- Step 1: Client Type -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-2xs">
+                  <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-500 mb-3">1. I am a</label>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="cursor-pointer">
                       <input type="radio" name="clientType" value="Homeowner" checked class="peer sr-only" />
-                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-center text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 transition-all">
+                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 bg-stone-50/60 text-center text-sm font-bold text-zinc-700 peer-checked:border-timber-600 peer-checked:bg-timber-50 peer-checked:text-zinc-950 transition-all">
                         Homeowner
                       </div>
                     </label>
                     <label class="cursor-pointer">
                       <input type="radio" name="clientType" value="Builder / Trade Partner" class="peer sr-only" />
-                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-center text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 transition-all">
+                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 bg-stone-50/60 text-center text-sm font-bold text-zinc-700 peer-checked:border-timber-600 peer-checked:bg-timber-50 peer-checked:text-zinc-950 transition-all">
                         Builder / Trade Partner
                       </div>
                     </label>
                   </div>
                 </div>
 
-                <!-- Name & Email -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label for="client-name" class="block text-sm font-bold text-zinc-800 mb-1.5">
-                      Name <span class="text-red-600">*</span>
-                    </label>
-                    <input type="text" id="client-name" name="clientName" required placeholder="Your full name or company"
-                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
-                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your name.</p>
+                <!-- Step 2: Contact & Location -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-2xs space-y-4">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">2. Contact &amp; Site Location</p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="client-name" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                        Name <span class="text-red-600">*</span>
+                      </label>
+                      <input type="text" id="client-name" name="clientName" required placeholder="Full name or company"
+                        class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
+                      <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your name.</p>
+                    </div>
+
+                    <div>
+                      <label for="client-email" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                        Email <span class="text-red-600">*</span>
+                      </label>
+                      <input type="email" id="client-email" name="email" required placeholder="you@example.com"
+                        class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
+                      <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter a valid email address.</p>
+                    </div>
                   </div>
 
                   <div>
-                    <label for="client-email" class="block text-sm font-bold text-zinc-800 mb-1.5">
-                      Email <span class="text-red-600">*</span>
+                    <label for="client-address" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                      Suburb / Region <span class="text-red-600">*</span>
                     </label>
-                    <input type="email" id="client-email" name="email" required placeholder="you@example.com"
-                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
-                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter a valid email address.</p>
+                    <input type="text" id="client-address" name="address" required placeholder="e.g. Ballarat, Geelong, Bendigo, Melbourne, or Regional VIC"
+                      class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
+                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your suburb or region.</p>
                   </div>
                 </div>
 
-                <!-- Suburb / Region -->
-                <div>
-                  <label for="client-address" class="block text-sm font-bold text-zinc-800 mb-1.5">
-                    Suburb / Region <span class="text-red-600">*</span>
-                  </label>
-                  <input type="text" id="client-address" name="address" required placeholder="e.g. Melbourne, Geelong, Ballarat, Bendigo, or Regional Victoria"
-                    class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
-                  <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your suburb or region.</p>
-                </div>
+                <!-- Step 3: Services & Scope -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-2xs space-y-4">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">3. Scope of Work</p>
 
-                <!-- Service Needed Checkboxes -->
-                <div>
-                  <span class="block text-sm font-bold text-zinc-800 mb-2">
-                    Service Needed <span class="text-red-600">*</span>
-                  </span>
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <label class="cursor-pointer">
-                      <input type="checkbox" name="servicesNeeded" value="Carpentry" checked class="peer sr-only service-checkbox" />
-                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 flex items-center justify-between transition-all">
-                        <span>Carpentry</span>
-                        <span class="text-xs font-extrabold text-timber-700">✓</span>
-                      </div>
-                    </label>
-                    <label class="cursor-pointer">
-                      <input type="checkbox" name="servicesNeeded" value="Painting" class="peer sr-only service-checkbox" />
-                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 flex items-center justify-between transition-all">
-                        <span>Painting</span>
-                        <span class="text-xs font-extrabold text-timber-700">✓</span>
-                      </div>
-                    </label>
-                    <label class="cursor-pointer">
-                      <input type="checkbox" name="servicesNeeded" value="Renovations" class="peer sr-only service-checkbox" />
-                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 flex items-center justify-between transition-all">
-                        <span>Renovations</span>
-                        <span class="text-xs font-extrabold text-timber-700">✓</span>
-                      </div>
-                    </label>
+                  <div>
+                    <span class="block text-sm font-bold text-zinc-800 mb-2">
+                      Services Needed <span class="text-red-600">*</span>
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <label class="cursor-pointer">
+                        <input type="checkbox" name="servicesNeeded" value="Carpentry" checked class="peer sr-only service-checkbox" />
+                        <div class="px-3.5 py-2.5 rounded-xl border-2 border-stone-200 bg-stone-50/60 text-sm font-bold text-zinc-700 peer-checked:border-timber-600 peer-checked:bg-timber-50 peer-checked:text-zinc-950 flex items-center justify-between transition-all">
+                          <span>Carpentry</span>
+                          <span class="text-xs font-extrabold text-timber-700">✓</span>
+                        </div>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input type="checkbox" name="servicesNeeded" value="Painting" class="peer sr-only service-checkbox" />
+                        <div class="px-3.5 py-2.5 rounded-xl border-2 border-stone-200 bg-stone-50/60 text-sm font-bold text-zinc-700 peer-checked:border-timber-600 peer-checked:bg-timber-50 peer-checked:text-zinc-950 flex items-center justify-between transition-all">
+                          <span>Painting</span>
+                          <span class="text-xs font-extrabold text-timber-700">✓</span>
+                        </div>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input type="checkbox" name="servicesNeeded" value="Renovations" class="peer sr-only service-checkbox" />
+                        <div class="px-3.5 py-2.5 rounded-xl border-2 border-stone-200 bg-stone-50/60 text-sm font-bold text-zinc-700 peer-checked:border-timber-600 peer-checked:bg-timber-50 peer-checked:text-zinc-950 flex items-center justify-between transition-all">
+                          <span>Renovations</span>
+                          <span class="text-xs font-extrabold text-timber-700">✓</span>
+                        </div>
+                      </label>
+                    </div>
+                    <p id="service-checkbox-error" class="hidden text-xs text-red-600 font-semibold mt-1">Please select at least one service.</p>
                   </div>
-                  <p id="service-checkbox-error" class="hidden text-xs text-red-600 font-semibold mt-1">Please select at least one service.</p>
+
+                  <div>
+                    <label for="project-description" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                      Project Details <span class="text-red-600">*</span>
+                    </label>
+                    <textarea id="project-description" name="description" rows="4" required
+                      placeholder="Describe the work required, approximate dimensions or areas, materials, and ideal timeframe..."
+                      class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition"></textarea>
+                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your project details.</p>
+                  </div>
                 </div>
 
-                <!-- Project Details -->
-                <div>
-                  <label for="project-description" class="block text-sm font-bold text-zinc-800 mb-1.5">
-                    Project Details <span class="text-red-600">*</span>
-                  </label>
-                  <textarea id="project-description" name="description" rows="4" required
-                    placeholder="Tell us about your carpentry, painting, or renovation scope, approximate dimensions/rooms, and target dates..."
-                    class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition"></textarea>
-                  <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your project details.</p>
-                </div>
-
-                <!-- Drag-and-Drop / File Picker for PDF Plans & JPG/PNG Photos -->
-                <div>
-                  <label class="block text-sm font-bold text-zinc-800 mb-1.5">
-                    Attach PDF Plans or Site Photos <span class="text-zinc-500 font-normal">(PDF, JPG, PNG — up to 8 files, 10MB each)</span>
+                <!-- Step 4: Attachments -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-2xs">
+                  <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-500 mb-2.5">
+                    4. Plans &amp; Photos <span class="font-semibold normal-case text-zinc-400">(PDF, JPG, PNG • up to 8 files, 10MB each)</span>
                   </label>
                   <div id="quote-dropzone" tabindex="0" role="button" aria-label="Upload PDF plans or JPG/PNG photos"
-                    class="border-2 border-dashed border-stone-300 hover:border-timber-500 focus:outline-none focus:border-timber-500 rounded-2xl p-5 text-center bg-stone-50 transition-colors cursor-pointer">
+                    class="border-2 border-dashed border-stone-300 hover:border-timber-600 focus:outline-none focus:border-timber-600 rounded-xl p-5 text-center bg-stone-50 hover:bg-timber-50/40 transition-colors cursor-pointer">
                     <input type="file" id="quote-file-input" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="hidden" />
                     <p class="text-sm font-bold text-zinc-800">
-                      Drag &amp; drop files here or <span class="text-timber-700 underline">browse files</span>
+                      Drop files here or <span class="text-timber-700 underline">choose from device</span>
                     </p>
                     <p class="text-xs text-zinc-500 mt-1">
-                      Supports multiple PDF plans and JPG/PNG photos • Max 8 files • 10MB per file
+                      PDF plans, site photos, or reference images
                     </p>
                   </div>
 
@@ -750,44 +789,40 @@
                   <ul id="quote-selected-files" class="mt-3 space-y-2"></ul>
                 </div>
 
-                <!-- Submit & Direct Mailto Fallback -->
-                <div class="space-y-3 pt-1">
-                  <button type="submit" class="w-full py-4 px-6 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-base shadow-md transition-colors">
-                    Prepare Free Quote Request
+                <!-- Submit -->
+                <div class="space-y-3">
+                  <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-timber-500 hover:bg-timber-400 active:scale-[0.99] text-obsidian-950 font-extrabold text-base shadow-lg transition-all">
+                    Submit Free Quote Request
                   </button>
                   <p class="text-center text-xs text-zinc-500">
-                    Prefer sending directly from your email app?
+                    Need to send a quick note manually?
                     <a href="mailto:info@matrixcarpentry.com?subject=Free%20Quote%20Request%20-%20Matrix%20Carpentry%20Pty%20Ltd" class="font-bold text-timber-800 hover:underline">
-                      Email info@matrixcarpentry.com directly
+                      Email info@matrixcarpentry.com
                     </a>
                   </p>
                 </div>
               </form>
 
-              <!-- Clear Submit Confirmation Box -->
+              <!-- Confirmation / Summary Card -->
               <div id="quote-confirmation-panel" class="hidden mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 sm:p-6 space-y-4">
                 <div class="flex items-start justify-between gap-4">
                   <div>
-                    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Quote Summary Ready</p>
-                    <h3 class="text-lg font-extrabold text-zinc-900 mt-0.5">Send Your Request to Matrix Carpentry Pty Ltd</h3>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Request Received</p>
+                    <h3 class="text-lg font-extrabold text-zinc-900 mt-0.5">Quote Summary for Matrix Carpentry Pty Ltd</h3>
                   </div>
                   <button id="reset-quote-btn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 transition-colors">
-                    Reset
+                    New Quote
                   </button>
                 </div>
 
                 <div id="quote-summary-content" class="text-xs sm:text-sm text-zinc-700 bg-white rounded-xl border border-emerald-200 p-4 space-y-1.5"></div>
 
-                <p class="text-xs text-zinc-600">
-                  Click below to open your email pre-filled to <strong class="text-zinc-900">info@matrixcarpentry.com</strong> (remember to attach your selected PDF plans or photos if you added files above).
-                </p>
-
                 <div class="flex flex-col sm:flex-row gap-3">
                   <a id="quote-mailto-link" href="mailto:info@matrixcarpentry.com" class="flex-1 text-center py-3 px-4 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 text-white font-bold text-sm transition-colors">
-                    Send via Email to info@matrixcarpentry.com
+                    Open Email Draft (Text Only)
                   </a>
                   <button id="copy-quote-btn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-sm transition-colors">
-                    Copy Quote Details
+                    Copy Summary
                   </button>
                 </div>
               </div>
